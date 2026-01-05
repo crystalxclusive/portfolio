@@ -10,10 +10,24 @@ How to enable on Netlify
 2. In Netlify dashboard for the site:
    - Go to **Identity** → Enable Identity.
    - Under **Identity** settings, enable **Git Gateway** (this allows `git-gateway` backend to commit to the GitHub repo on your behalf).
+   - **Security note:** To make you the only admin and to prevent random invites:
+      - **Turn OFF** "Open registration" so people cannot sign up freely.
+      - Use **Invite users** from the Identity panel to add moderators and explicitly assign them the `editor` role (or custom role you create) — do not give them the `admin` role.
+      - As the site admin, you remain the only `admin` account and will be responsible for publishing changes.
    - Optionally, enable **Open registration** (or invite users manually).
 3. Visit `/admin/` on your live site, sign up / log in using Netlify Identity, and you should be able to create/edit content.
 
 Collections
+
+Role & invite behavior (how this setup enforces your request)
+- Make yourself the only `admin` in Netlify Identity and keep **Open registration** off. That prevents others from signing up or being promoted to admin without your explicit invitation.
+- When you invite moderators, give them the `editor` role (or another non-`admin` role). Editors can create and edit content and save drafts but will not be able to publish if you keep publishing actions restricted to admins (see the UI restrictions below).
+- Note: The UI restriction we added in `admin/index.html` hides publish/invite controls for non-admin users as a convenience. This is a client-side UI restriction (not a server-side permission enforcement). The authoritative control is Identity roles + your oversight when inviting users.
+
+Local development & previewing
+- Start the site locally with `npm start` and open `http://localhost:8080/admin/` to use the CMS admin UI and preview templates. The admin includes the site CSS so previews reflect the live layout.
+- Because Netlify Identity / Git Gateway require the site to be deployed for full auth, the CMS admin will work in preview mode locally but may not be able to commit when running locally. For quicker local testing we include a development helper that mocks an `admin` user when the site runs on `localhost` so you can test publishing UI and previews (see `admin/index.html`).
+- Remember to test the actual invite/publish flow on a deployed site after enabling Identity and Git Gateway on Netlify.
 - **Blog (posts)**: Markdown posts stored in `src/posts`. Fields: title, date, author, summary, tags, featured image, body.
 - **Pages**: File-based collection for `Home` (`src/index.njk`), `Cybersecurity` (`src/cybersecurity/index.njk`), and `Health & Safety` (`src/health-safety/index.njk`). Each file exposes `title` and `body` fields.
 

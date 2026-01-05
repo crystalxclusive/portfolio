@@ -4,6 +4,8 @@
     <meta charset="utf-8" />
     <title>Admin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Use site styles in CMS preview (works when running locally at /) -->
+    <link rel="stylesheet" href="/assets/css/styles.css">
   </head>
   <body>
     <!-- Netlify CMS -->
@@ -15,6 +17,53 @@
       if (window.netlifyIdentity) {
         window.netlifyIdentity.init();
       }
+
+      // --- Development helper: mock Netlify Identity on localhost so previews and role-based UI can be tested locally ---
+      // NOTE: This is only for local development and does NOT affect production.
+      if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+        window.netlifyIdentity = window.netlifyIdentity || {};
+        // Provide a simple currentUser() that returns an admin by default for local testing
+        window.netlifyIdentity.currentUser = window.netlifyIdentity.currentUser || function () {
+          return { email: 'you@localhost', user_metadata: {}, app_metadata: { roles: ['admin'] } };
+        };
+        window.netlifyIdentity.on = window.netlifyIdentity.on || function () {};
+        window.netlifyIdentity.init = window.netlifyIdentity.init || function () {};
+      }
+
+      // Hide publish buttons for non-admin users and hide invite actions from the Identity widget UI
+      (function restrictPublishAndInvite() {
+        function isAdmin() {
+          try {
+            var user = window.netlifyIdentity && window.netlifyIdentity.currentUser && window.netlifyIdentity.currentUser();
+            var roles = (user && user.app_metadata && user.app_metadata.roles) || [];
+            return roles.indexOf('admin') !== -1;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function hidePublishButtons() {
+          // Hide buttons with text that contains "Publish" (case-insensitive)
+          document.querySelectorAll('button').forEach(function (btn) {
+            if (/publish/i.test(btn.textContent || '')) {
+              btn.style.display = 'none';
+            }
+            // Also hide invite buttons in the Identity widget
+            if (/invite/i.test(btn.textContent || '')) {
+              btn.style.display = 'none';
+            }
+          });
+        }
+
+        // If the current user isn't admin, observe the DOM and hide publish/invite controls when they appear
+        if (!isAdmin()) {
+          hidePublishButtons();
+          var observer = new MutationObserver(function () {
+            hidePublishButtons();
+          });
+          observer.observe(document.body, { childList: true, subtree: true });
+        }
+      })();
     </script>
 
     <!-- CMS preview templates (registers simple React previews for posts and pages) -->
