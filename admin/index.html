@@ -6,6 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Use site styles in CMS preview (works when running locally at /) -->
     <link rel="stylesheet" href="/assets/css/styles.css">
+    <!-- Match production fonts so previews display correctly -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      /* Ensure preview wrapper uses site background and font for accurate look */
+      .nc-root, .nc-root * { font-family: 'Inter', system-ui, sans-serif; }
+      .nc-root .font-display, .nc-root .font-display * { font-family: 'Playfair Display', serif; }
+      /* Make preview area background match site for better visual parity */
+      .nc-root .nc-entryPreview { background: #0b1220; color: #e5e7eb; }
+    </style>
   </head>
   <body>
     <!-- Netlify CMS -->
@@ -65,6 +74,9 @@
         }
       })();
     </script>
+
+    <!-- Tailwind CDN (used by the site for quick prototyping) to make classes in previews work -->
+    <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- CMS preview templates (registers simple React previews for posts and pages) -->
     <script src="/admin/preview-templates.js"></script>
