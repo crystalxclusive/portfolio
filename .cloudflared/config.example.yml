@@ -1,0 +1,12 @@
+## Example Cloudflared config
+## Replace placeholders with your tunnel ID and hostname
+
+tunnel: <TUNNEL-ID>
+credentials-file: C:\Users\<YOUR-USER>\.cloudflared\<TUNNEL-ID>.json
+
+ingress:
+  - hostname: dev.crystalxclusive.com   # change to your dev hostname
+    service: http://localhost:8080
+  - service: http_status:404
+
+# Save this file as .cloudflared/config.yml and replace <TUNNEL-ID> and the credentials-file path.
