@@ -1,0 +1,6 @@
+/* Basic overrides to match a minimal Cordero-like palette */
+body { font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+/* Small visual polish */
+.slide { transition: opacity 0.5s ease; }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title | default(site.title) }}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CDN for quick prototyping (replace with build step later if needed) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                900: '#0b1220',
+                700: '#102134',
+                500: '#0ea5a1',
+                400: '#7dd3fc'
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'system-ui', 'sans-serif'],
+              display: ['Playfair Display', 'serif']
+            }
+          }
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+  </head>
+  <body class="bg-brand-900 text-gray-100 leading-relaxed">
+    <header class="max-w-4xl mx-auto p-6">
+      <h1 class="text-3xl font-display">{{ site.title }}</h1>
+      <nav class="mt-4">
+          <a class="mr-4 hover:underline" href="/">Home</a>
+          <a class="mr-4 hover:underline" href="/blog/">Blog</a>
+          <a class="mr-4 hover:underline" href="/cybersecurity/">Cybersecurity</a>
+          <a class="mr-4 hover:underline" href="/health-safety/">Health &amp; Safety</a>
+        </nav>
+    </header>
+
+    <main class="max-w-4xl mx-auto p-6">
+      {{ content | safe }}
+    </main>
+
+    <footer class="max-w-4xl mx-auto p-6 text-sm text-gray-400">
+      © <span id="year"></span> {{ site.title }} — <a href="mailto:{{ site.email }}" class="hover:underline">{{ site.email }}</a>
+    </footer>
+
+    <script src="/assets/js/carousel.js"></script>
+    <script>
+      (function(){
+        var el = document.getElementById('year');
+        if (el) el.textContent = new Date().getFullYear();
+      })();
+    </script>
+  </body>
+</html>

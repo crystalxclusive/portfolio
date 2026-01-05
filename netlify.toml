@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[context.production.environment]
+  NODE_ENV = "production"
+
+# Redirect /admin to the Netlify CMS admin page
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200

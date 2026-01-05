@@ -1,0 +1,27 @@
+# Node
+node_modules/
+
+# Build output
+_site/
+dist/
+
+# Logs
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Environment
+.env
+
+# OS files
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Coverage
+coverage/
+
+# Misc
+*.log
