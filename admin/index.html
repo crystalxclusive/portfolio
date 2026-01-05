@@ -8,5 +8,16 @@
   <body>
     <!-- Netlify CMS -->
     <script src="https://unpkg.com/netlify-cms@^2.0.0/dist/netlify-cms.js"></script>
+    <!-- Netlify Identity (required for git-gateway backend) -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <script>
+      // Initialize the Netlify Identity widget if available
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.init();
+      }
+    </script>
+
+    <!-- CMS preview templates (registers simple React previews for posts and pages) -->
+    <script src="/admin/preview-templates.js"></script>
   </body>
 </html>

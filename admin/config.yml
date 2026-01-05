@@ -2,8 +2,13 @@ backend:
   name: git-gateway
   branch: main
 
+# Enable editorial workflow for draft/publish review
+publish_mode: editorial_workflow
+
 media_folder: "src/assets/uploads"
 public_folder: "/assets/uploads"
+
+site_title: "Portfolio Admin"
 
 collections:
   - name: "posts"
@@ -15,4 +20,31 @@ collections:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Date", name: "date", widget: "datetime" }
       - { label: "Author", name: "author", widget: "string" }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - { label: "Featured image", name: "thumb", widget: "image", required: false }
       - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "pages"
+    label: "Pages"
+    files:
+      - label: "Home"
+        name: "home"
+        file: "src/index.njk"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+
+      - label: "Cybersecurity"
+        name: "cybersecurity"
+        file: "src/cybersecurity/index.njk"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
+
+      - label: "Health & Safety"
+        name: "health_safety"
+        file: "src/health-safety/index.njk"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Body", name: "body", widget: "markdown" }
