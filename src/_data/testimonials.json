@@ -1,0 +1,32 @@
+[
+  {
+    "author": "Client A",
+    "role": "CTO",
+    "avatar": "",
+    "text": "Abdulsamad did a fantastic job securing our systems."
+  },
+  {
+    "author": "Client B",
+    "role": "Safety Manager",
+    "avatar": "",
+    "text": "Exceptional attention to detail in health & safety audits."
+  },
+  {
+    "author": "Client C",
+    "role": "Project Lead",
+    "avatar": "",
+    "text": "Great communicator and problem solver."
+  },
+  {
+    "author": "Client D",
+    "role": "Operations",
+    "avatar": "",
+    "text": "Delivered above expectations and on time."
+  },
+  {
+    "author": "Client E",
+    "role": "Compliance",
+    "avatar": "",
+    "text": "Highly recommended for complex compliance tasks."
+  }
+]

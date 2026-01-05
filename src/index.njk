@@ -26,34 +26,32 @@ title: Home
 <section id="testimonials" class="mb-12">
   <h2 class="text-2xl font-display mb-6">Testimonials</h2>
 
-  <div class="relative bg-brand-700 p-6 rounded-lg">
-    <div id="carousel" class="overflow-hidden relative">
-      <div class="slides">
-        <blockquote class="slide p-4">
-          <p class="text-lg">“Abdulsamad did a fantastic job securing our systems.”</p>
-          <footer class="mt-3 text-sm text-gray-300">— Client A</footer>
-        </blockquote>
-
-        <blockquote class="slide p-4 hidden">
-          <p class="text-lg">“Exceptional attention to detail in health & safety audits.”</p>
-          <footer class="mt-3 text-sm text-gray-300">— Client B</footer>
-        </blockquote>
-
-        <blockquote class="slide p-4 hidden">
-          <p class="text-lg">“Great communicator and problem solver.”</p>
-          <footer class="mt-3 text-sm text-gray-300">— Client C</footer>
-        </blockquote>
-
-        <blockquote class="slide p-4 hidden">
-          <p class="text-lg">“Delivered above expectations and on time.”</p>
-          <footer class="mt-3 text-sm text-gray-300">— Client D</footer>
-        </blockquote>
-
-        <blockquote class="slide p-4 hidden">
-          <p class="text-lg">“Highly recommended for complex compliance tasks.”</p>
-          <footer class="mt-3 text-sm text-gray-300">— Client E</footer>
-        </blockquote>
-      </div>
+      <div class="relative bg-brand-700 p-6 rounded-lg">
+        <div id="carousel" class="overflow-hidden relative">
+          <div class="slides">
+            {%- for t in testimonials -%}
+              <blockquote class="slide p-4 {{ 'hidden' if not loop.first else '' }}">
+                <div class="tweet-card bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100 rounded-lg p-4 shadow-sm flex items-start gap-4">
+                  {% if t.avatar %}
+                    <img src="{{ t.avatar }}" alt="{{ t.author }}" class="w-12 h-12 rounded-full flex-shrink-0" />
+                  {% else %}
+                    <div class="w-12 h-12 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-sm text-gray-600">{{ t.author[0] if t.author }}</div>
+                  {% endif %}
+                  <div>
+                    <p class="text-lg">“{{ t.text }}”</p>
+                    <div class="mt-3 text-sm text-gray-500">
+                      <strong class="text-gray-900 dark:text-gray-100">{{ t.author }}</strong>
+                      {% if t.role %}<span class="text-xs text-gray-400"> — {{ t.role }}</span>{% endif %}
+                    </div>
+                  </div>
+                </div>
+              </blockquote>
+            {%- else -%}
+              <blockquote class="slide p-4">
+                <p class="text-lg">No testimonials yet. Use the CMS to add some.</p>
+              </blockquote>
+            {%- endfor -%}
+          </div>
 
       <!-- Controls -->
       <button id="prev" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/40 text-white px-2 py-1 rounded">‹</button>
@@ -67,5 +65,27 @@ title: Home
 
 <section id="contact" class="mb-12">
   <h2 class="text-2xl font-display mb-4">Contact</h2>
-  <p class="mb-4">Want to talk? <a class="text-brand-400 hover:underline" href="mailto:Abdulsamad@abdulsamadadebayo.com?subject=Contact%20from%20Portfolio">Send me an email</a>.</p>
+  <p class="mb-4">Have a question or want to work together? Use the form below and I'll get back to you.</p>
+
+  <form id="contact-form" class="bg-brand-700 p-6 rounded-lg max-w-2xl" novalidate>
+    <div class="mb-4">
+      <label class="block text-sm mb-1">Your email</label>
+      <input type="email" name="email" id="email" required class="w-full p-2 rounded text-black" />
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-sm mb-1">Subject</label>
+      <input type="text" name="subject" id="subject" required class="w-full p-2 rounded text-black" />
+    </div>
+
+    <div class="mb-4">
+      <label class="block text-sm mb-1">Message</label>
+      <textarea name="message" id="message" rows="6" required class="w-full p-2 rounded text-black"></textarea>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <button type="submit" id="contact-submit" class="bg-brand-400 text-black px-4 py-2 rounded">Send message</button>
+      <div id="contact-status" class="text-sm text-gray-200"></div>
+    </div>
+  </form>
 </section>

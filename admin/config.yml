@@ -48,3 +48,17 @@ collections:
         fields:
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "testimonials"
+    label: "Testimonials"
+    files:
+      - label: "Testimonials data"
+        name: "testimonials"
+        file: "src/_data/testimonials.json"
+        fields:
+          - { label: "Testimonials", name: "testimonials", widget: "list", summary: "{{fields.author}} — {{fields.text}}", fields:
+              - { label: "Author", name: "author", widget: "string" }
+              - { label: "Role", name: "role", widget: "string", required: false }
+              - { label: "Avatar", name: "avatar", widget: "image", required: false }
+              - { label: "Text", name: "text", widget: "text" }
+            }
