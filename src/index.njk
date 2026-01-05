@@ -74,12 +74,21 @@ title: Home
       <input type="text" name="hp" id="hp" />
     </div>
     <!-- Timestamp to help detect bots submitting too fast -->
-    <input type="hidden" name="ts" id="ts" value="{{ now | date("%s") }}" />
+    <input type="hidden" name="ts" id="ts" value="" />
     {% if site.recaptcha_site_key %}
       <input type="hidden" id="recaptcha-site-key" value="{{ site.recaptcha_site_key }}" />
-      <div class="mt-4" id="recaptcha-container">
-        <script src="https://www.google.com/recaptcha/api.js?render={{ site.recaptcha_site_key }}"></script>
-      </div>
+      {% if site.recaptcha_type == "v2" %}
+        <!-- Visible reCAPTCHA v2 checkbox -->
+        <div class="mt-4" id="recaptcha-container">
+          <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+          <div class="g-recaptcha" data-sitekey="{{ site.recaptcha_site_key }}"></div>
+        </div>
+      {% else %}
+        <!-- Invisible reCAPTCHA v3: will request a token on submit -->
+        <div class="mt-4" id="recaptcha-container">
+          <script src="https://www.google.com/recaptcha/api.js?render={{ site.recaptcha_site_key }}"></script>
+        </div>
+      {% endif %}
     {% endif %}
     <div class="mb-4">
       <label class="block text-sm mb-1">Your email</label>
