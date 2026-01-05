@@ -6,6 +6,7 @@
     "build": "eleventy",
     "start": "eleventy --serve",
     "preview": "npx http-server ./_site -p 8080",
+    "healthcheck": "node scripts/health-check.js",
     "dev": "eleventy --serve"
   },
   "dependencies": {
